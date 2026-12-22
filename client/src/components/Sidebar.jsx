@@ -6,6 +6,7 @@ const navLinks = [
   { to: '/resume', label: 'Resume Review', icon: '📄' },
   { to: '/interview', label: 'Mock Interview', icon: '🎤' },
   { to: '/study-plan', label: 'Study Plan', icon: '📚' },
+  { to: '/learn-hub', label: 'Learn Hub', icon: '🎓' },
   { to: '/progress', label: 'Progress', icon: '📈' },
 ];
 
