@@ -9,7 +9,7 @@ export function useAuth() {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (!token) {
-      setLoading(false);
+      setLoading(true);
       return;
     }
 
