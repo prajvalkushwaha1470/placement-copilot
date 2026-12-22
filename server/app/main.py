@@ -7,7 +7,10 @@ from app.core.config import get_settings
 from app.core.database import init_db
 from app.routes import (
     auth_routes,
+    course_routes,
     interview_routes,
+    learning_routes,
+    lesson_routes,
     progress_routes,
     resume_routes,
     study_plan_routes,
@@ -44,6 +47,9 @@ app.include_router(resume_routes.router)
 app.include_router(interview_routes.router)
 app.include_router(study_plan_routes.router)
 app.include_router(progress_routes.router)
+app.include_router(course_routes.router)
+app.include_router(lesson_routes.router)
+app.include_router(learning_routes.router)
 
 
 @app.get("/")
