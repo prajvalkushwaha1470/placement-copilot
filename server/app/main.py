@@ -55,3 +55,8 @@ app.include_router(learning_routes.router)
 @app.get("/")
 def root():
     return {"message": "Placement Copilot API", "docs": "/docs"}
+
+
+@app.get("/health", tags=["system"])
+def health():
+    return {"status": "ok"}
