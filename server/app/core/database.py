@@ -32,6 +32,26 @@ def get_db():
 
 def init_db() -> None:
     # Import models so metadata is registered before create_all
-    from app.models import interview, progress, resume, study_plan, user  # noqa: F401
+    from app.models import (  # noqa: F401
+        course,
+        exercise,
+        interview,
+        learning_message,
+        learning_session,
+        lesson,
+        lesson_progress,
+        progress,
+        resume,
+        study_plan,
+        user,
+    )
 
     Base.metadata.create_all(bind=engine)
+
+    from app.utils.learn_hub_seed import seed_learn_hub
+
+    db = SessionLocal()
+    try:
+        seed_learn_hub(db)
+    finally:
+        db.close()
