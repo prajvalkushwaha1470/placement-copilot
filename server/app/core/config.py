@@ -9,6 +9,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=False,
+        extra="ignore",
     )
 
     app_name: str = "Placement Copilot"
@@ -20,9 +21,11 @@ class Settings(BaseSettings):
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440
 
-    openai_api_key: str = ""
-    openai_base_url: str = "https://api.openai.com/v1"
-    openai_model: str = "gpt-4o-mini"
+    # AI / LLM settings
+    ai_provider: str = "nvidia"
+    ai_api_key: str = ""
+    ai_base_url: str = "https://integrate.api.nvidia.com/v1"
+    ai_model: str = "deepseek-ai/deepseek-v4-pro"
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
