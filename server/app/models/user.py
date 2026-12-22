@@ -25,3 +25,9 @@ class User(Base):
     progress_records = relationship(
         "ProgressRecord", back_populates="user", cascade="all, delete-orphan"
     )
+    lesson_progress = relationship(
+        "LessonProgress", back_populates="user", cascade="all, delete-orphan"
+    )
+    learning_sessions = relationship(
+        "LearningSession", back_populates="user", cascade="all, delete-orphan"
+    )
