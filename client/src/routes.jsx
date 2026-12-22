@@ -1,7 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
+import CoursePage from './pages/CoursePage';
 import DashboardPage from './pages/DashboardPage';
 import HomePage from './pages/HomePage';
+import LearnHubPage from './pages/LearnHubPage';
+import LessonPage from './pages/LessonPage';
 import LoginPage from './pages/LoginPage';
 import MockInterviewPage from './pages/MockInterviewPage';
 import ProgressPage from './pages/ProgressPage';
@@ -23,6 +26,9 @@ export default function AppRoutes() {
         <Route path="/interview" element={<MockInterviewPage />} />
         <Route path="/study-plan" element={<StudyPlanPage />} />
         <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/learn-hub" element={<LearnHubPage />} />
+        <Route path="/learn-hub/:courseSlug" element={<CoursePage />} />
+        <Route path="/learn-hub/:courseSlug/:lessonSlug" element={<LessonPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
